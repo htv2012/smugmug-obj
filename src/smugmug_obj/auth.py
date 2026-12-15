@@ -20,7 +20,7 @@ def add_auth_params(auth_url, access=None, permissions=None):
     )
 
 
-def get_session(access: str, permissions: str):
+def get_session(access: str = "Public", permissions: str = "Read"):
     smugmug_api_key, smugmug_api_secret = get_secret_from_env()
     logger.debug(f"{smugmug_api_key=}")
     logger.debug(f"{smugmug_api_secret}")
@@ -44,7 +44,7 @@ def get_session(access: str, permissions: str):
     authorize_url = service.get_authorize_url(request_token)
     logger.debug(f"{authorize_url=}")
 
-    url = add_auth_params(authorize_url, access="Full", permissions="Read")
+    url = add_auth_params(authorize_url, access=access, permissions=permissions)
     print("Please navigate to the following URL and bring back the code:")
     print(url)
     verifier = input("Enter the code here: ").strip()
@@ -61,5 +61,6 @@ def get_session(access: str, permissions: str):
         access_token=access_token,
         access_token_secret=access_token_secret,
     )
+    session.headers["Accept"] = "application/json"
 
     return session
