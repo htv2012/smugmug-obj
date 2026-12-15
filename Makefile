@@ -1,9 +1,11 @@
-.PHONY: all clean install lab lint py run test
+.PHONY: all clean install lab lint py run test sample
 
 ### Default target(s)
-all: test
-	uv run -m smugmug_obj.auth
+all: test sample
 
+sample:
+	uv run ipython -i sample.py
+	
 ### Perform static analysis
 lint:
 	uv run ruff check --select I --fix .
