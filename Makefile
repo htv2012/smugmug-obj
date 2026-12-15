@@ -2,15 +2,13 @@
 
 ### Default target(s)
 all: test
-
-edit:
-	$(EDITOR) main.py
+	uv run -m smugmug_obj.auth
 
 ### Perform static analysis
 lint:
-	@uv run ruff check --select I --fix . --quiet
-	@uv run ruff format . --quiet
-	@uv run ruff check . --fix --quiet
+	uv run ruff check --select I --fix .
+	uv run ruff format .
+	uv run ruff check --fix .
 
 ### Run the project
 run: lint
