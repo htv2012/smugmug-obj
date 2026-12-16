@@ -27,26 +27,22 @@ class Node:
         return resp.json()
 
     @property
-    def response(self):
-        return self.raw_json["Response"]
-
-    @property
-    def _node(self):
-        return self.raw_json["Response"]["Node"]
-
-    @property
     def has_children(self):
-        return self._node["HasChildren"]
+        return self.raw_json["Response"]["Node"]["HasChildren"]
 
     def iter_children(self):
         if not self.has_children:
             return
 
         uri = self.raw_json["Response"]["Node"]["Uris"]["ChildNodes"]["Uri"]
-        resp = self.session.get(u(uri), params={})
-        resp.raise_for_status()
-        for json_data in resp.json()["Response"]["Node"]:
-            yield Node(self.session, json_data["Uri"])
+        while uri is not None:
+            resp = self.session.get(u(uri), params={})
+            resp.raise_for_status()
+            for json_data in resp.json()["Response"]["Node"]:
+                yield Node(self.session, json_data["Uri"])
+
+            uri = resp.json()["Response"].get("Pages", {}).get("NextPage")
+            logger.debug(f"{uri=}")
 
     def __iter__(self):
         return self.iter_children()
