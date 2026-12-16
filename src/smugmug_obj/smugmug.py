@@ -6,13 +6,50 @@ from .auth import get_session
 
 
 def u(uri: str):
-    return f"https://api.smugmug.com/api/v2{uri}"
+    return f"https://api.smugmug.com{uri}"
 
 
-class Root:
+class Node:
     def __init__(self, session, uri: str):
         self.session = session
         self.uri = uri
+
+    def __repr__(self):
+        node = self.raw_json["Response"]["Node"]
+        if node["IsRoot"]:
+            return "<RootNode>"
+        return f"<{node['Name']} {node['Uri']}>"
+
+    @functools.cached_property
+    def raw_json(self):
+        resp = self.session.get(u(self.uri), params={})
+        resp.raise_for_status()
+        return resp.json()
+
+    @property
+    def response(self):
+        return self.raw_json["Response"]
+
+    @property
+    def _node(self):
+        return self.raw_json["Response"]["Node"]
+
+    @property
+    def has_children(self):
+        return self._node["HasChildren"]
+
+    def iter_children(self):
+        if not self.has_children:
+            return
+
+        uri = self.raw_json["Response"]["Node"]["Uris"]["ChildNodes"]["Uri"]
+        resp = self.session.get(u(uri), params={})
+        resp.raise_for_status()
+        for json_data in resp.json()["Response"]["Node"]:
+            yield Node(self.session, json_data["Uri"])
+
+    def __iter__(self):
+        return self.iter_children()
 
 
 class Smug:
@@ -24,10 +61,10 @@ class Smug:
     @functools.cached_property
     def root(self):
         # Get authuser
-        resp = self.session.get(u("!authuser"), params={})
+        resp = self.session.get(u("/api/v2!authuser"), params={})
         resp.raise_for_status()
         auth_user_data = resp.json()
 
         root_uri = auth_user_data["Response"]["User"]["Uris"]["Node"]["Uri"]
         logger.debug(f"{root_uri=}")
-        return Root(session=self.session, uri=root_uri)
+        return Node(session=self.session, uri=root_uri)

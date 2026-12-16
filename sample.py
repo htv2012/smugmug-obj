@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 from smugmug_obj.smugmug import Smug
 
-
-def u(uri: str):
-    return f"https://api.smugmug.com/api/v2{uri}"
-
-
 smug = Smug()
 root = smug.root
+print(f"{root=}")
+print(f"{root.has_children=}")
+for child in root:
+    print(child)
+# bug: only return partial children, not all of them.
