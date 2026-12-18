@@ -1,0 +1,175 @@
+{
+    "Code": 200,
+    "Message": "Ok",
+    "Options": {
+        "Methods": [
+            "GET"
+        ],
+        "ParameterDescription": {
+            "Select": "Select one option. Options should pass only the \"Value\"."
+        },
+        "Parameters": {
+            "GET": [
+                {
+                    "Default": "All",
+                    "MAX_COUNT": 1,
+                    "MIN_COUNT": 1,
+                    "Name": "Type",
+                    "OPTIONS": [
+                        "All",
+                        "Folder Album Page",
+                        "Folder",
+                        "Album",
+                        "Page",
+                        "System Album"
+                    ],
+                    "ReadOnly": false,
+                    "Required": false,
+                    "Type": "Select"
+                },
+                {
+                    "Default": "Organizer",
+                    "MAX_COUNT": 1,
+                    "MIN_COUNT": 1,
+                    "Name": "SortMethod",
+                    "OPTIONS": [
+                        "DateAdded",
+                        "DateModified",
+                        "Name",
+                        "Organizer"
+                    ],
+                    "ReadOnly": false,
+                    "Required": false,
+                    "Type": "Select"
+                },
+                {
+                    "Default": "Ascending",
+                    "MAX_COUNT": 1,
+                    "MIN_COUNT": 1,
+                    "Name": "SortDirection",
+                    "OPTIONS": [
+                        "Ascending",
+                        "Descending"
+                    ],
+                    "ReadOnly": false,
+                    "Required": false,
+                    "Type": "Select"
+                }
+            ]
+        }
+    },
+    "Response": {
+        "EndpointType": "ChildNodes",
+        "Locator": "Node",
+        "LocatorType": "Objects",
+        "Node": [
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2016-02-16T17:50:25+00:00",
+                "DateModified": "2026-11-22T21:31:21+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "1997-08-02 Hai Tracy Wedding"
+                    }
+                },
+                "HasChildren": false,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [
+                    "wedding"
+                ],
+                "Name": "1997-08-02 Hai Tracy Wedding",
+                "NodeID": "LnpzXr",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Descending",
+                "SortMethod": "DateModified",
+                "Type": "Album",
+                "Uri": "/api/v2/node/LnpzXr",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "Album": {
+                        "EndpointType": "Album",
+                        "Locator": "Album",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/album/r7Mtq2",
+                        "UriDescription": "Album by key"
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/LnpzXr!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/LnpzXr",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/LnpzXr!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/LnpzXr!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/LnpzXr!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/LnpzXr!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "19970802-Hai-Tracy-Wedding",
+                "UrlPath": "/1997/19970802-Hai-Tracy-Wedding",
+                "WebUri": "https://haivu.smugmug.com/1997/19970802-Hai-Tracy-Wedding",
+                "WorldSearchable": "Inherit from User"
+            }
+        ],
+        "Pages": {
+            "Count": 1,
+            "FirstPage": "/api/v2/node/VBNg77!children?start=1&count=10",
+            "LastPage": "/api/v2/node/VBNg77!children?start=1&count=10",
+            "RequestedCount": 10,
+            "Start": 1,
+            "Total": 1
+        },
+        "Uri": "/api/v2/node/VBNg77!children",
+        "UriDescription": "Child nodes of the given node."
+    }
+}
