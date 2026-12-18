@@ -1,12 +1,17 @@
 import functools
+import time
 
 from loguru import logger
 
 from .auth import get_session
 
+API_URL = "https://api.smugmug.com"
+
 
 def u(uri: str):
-    return f"https://api.smugmug.com{uri}"
+    if not uri.startswith(API_URL):
+        return f"{API_URL}/{uri.remove_prefix('/')}"
+    return uri
 
 
 class Node:
@@ -36,13 +41,15 @@ class Node:
 
         uri = self.raw_json["Response"]["Node"]["Uris"]["ChildNodes"]["Uri"]
         while uri is not None:
+            logger.debug(f"{uri=}")
             resp = self.session.get(u(uri), params={})
             resp.raise_for_status()
-            for json_data in resp.json()["Response"]["Node"]:
+            data = resp.json()["Response"]
+
+            for json_data in data["Node"]:
                 yield Node(self.session, json_data["Uri"])
 
-            uri = resp.json()["Response"].get("Pages", {}).get("NextPage")
-            logger.debug(f"{uri=}")
+            uri = data.get("Pages", {}).get("NextPage")
 
     def __iter__(self):
         return self.iter_children()

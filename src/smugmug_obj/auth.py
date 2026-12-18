@@ -12,8 +12,10 @@ def add_auth_params(auth_url, access=None, permissions=None):
     parts = urlsplit(auth_url)
     query = parse_qsl(parts.query, True)
     if access is not None:
+        query = [(k, v) for k, v in query if k != "Access"]
         query.append(("Access", access))
     if permissions is not None:
+        query = [(k, v) for k, v in query if k != "Permissions"]
         query.append(("Permissions", permissions))
     return urlunsplit(
         (parts.scheme, parts.netloc, parts.path, urlencode(query, True), parts.fragment)
@@ -22,8 +24,6 @@ def add_auth_params(auth_url, access=None, permissions=None):
 
 def get_session(access: str = "Public", permissions: str = "Read"):
     smugmug_api_key, smugmug_api_secret = get_secret_from_env()
-    logger.debug(f"{smugmug_api_key=}")
-    logger.debug(f"{smugmug_api_secret}")
 
     service = rauth.OAuth1Service(
         name="hai-sandbox",
@@ -32,14 +32,12 @@ def get_session(access: str = "Public", permissions: str = "Read"):
         request_token_url="https://secure.smugmug.com/services/oauth/1.0a/getRequestToken",
         access_token_url="https://secure.smugmug.com/services/oauth/1.0a/getAccessToken",
         authorize_url="https://secure.smugmug.com/services/oauth/1.0a/authorize",
-        base_url="httsp://api.smugmug.com/api/v2",
+        base_url="https://api.smugmug.com/api/v2",
     )
 
     # request_token and request_token_secret are of type str
     params = {"oauth_callback": "oob"}
     request_token, request_token_secret = service.get_request_token(params=params)
-    logger.debug(f"{request_token=}")
-    logger.debug(f"{request_token_secret=}")
 
     authorize_url = service.get_authorize_url(request_token)
     logger.debug(f"{authorize_url=}")
@@ -52,8 +50,6 @@ def get_session(access: str = "Public", permissions: str = "Read"):
     access_token, access_token_secret = service.get_access_token(
         request_token, request_token_secret, params={"oauth_verifier": verifier}
     )
-    logger.debug(f"{access_token=}")
-    logger.debug(f"{access_token_secret=}")
 
     session = rauth.OAuth1Session(
         consumer_key=service.consumer_key,
