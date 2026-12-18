@@ -1,6 +1,5 @@
 # src/smugmug_obj/smugmug.py
 import functools
-import time
 from collections.abc import Iterator
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit, urlunsplit
@@ -45,11 +44,9 @@ class Node:
         self,
         session: rauth.OAuth1Session,
         uri: str,
-        delay_seconds: float = 10.0,
     ) -> None:
         self.session = session
         self.uri = uri
-        self.delay_seconds = delay_seconds
 
     def __repr__(self) -> str:
         try:
@@ -93,13 +90,13 @@ class Node:
             payload = _request_json(self.session, uri)
             data = payload.get("Response", {})
 
-            pages = data.get("Pages") or {}
+            pages = data.get("Pages", {})
             logger.debug(
                 f"Pages: total={pages.get('Total')} count={pages.get('Count')} "
                 f"start={pages.get('Start')} next={pages.get('NextPage')}"
             )
 
-            nodes = data.get("Node") or []
+            nodes = data.get("Node", [])
             if isinstance(nodes, dict):
                 nodes = [nodes]
 
@@ -107,12 +104,9 @@ class Node:
                 yield Node(
                     self.session,
                     json_data["Uri"],
-                    delay_seconds=self.delay_seconds,
                 )
 
             uri = pages.get("NextPage")
-            if uri is not None and self.delay_seconds > 0:
-                time.sleep(self.delay_seconds)
 
     def __iter__(self) -> Iterator["Node"]:
         return self.iter_children()
@@ -122,10 +116,8 @@ class Smug:
     def __init__(
         self,
         session: rauth.OAuth1Session | None = None,
-        delay_seconds: float = 10.0,
     ) -> None:
         self._injected_session = session
-        self.delay_seconds = delay_seconds
 
     @functools.cached_property
     def session(self) -> rauth.OAuth1Session:
@@ -142,5 +134,4 @@ class Smug:
         return Node(
             session=self.session,
             uri=root_uri,
-            delay_seconds=self.delay_seconds,
         )
