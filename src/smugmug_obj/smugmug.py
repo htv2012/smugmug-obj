@@ -1,34 +1,12 @@
 import functools
 from collections.abc import Iterator
 from typing import Any
-from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 import rauth
-import requests
 from loguru import logger
 
 from .auth import get_session
-from .url import u
-
-
-def _request_json(
-    session: rauth.OAuth1Session,
-    uri: str,
-    params: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    full_url = u(uri)
-    parts = urlsplit(full_url)
-
-    merged_params = dict(parse_qsl(parts.query, keep_blank_values=True))
-    if params:
-        merged_params.update({k: v for k, v in params.items() if v is not None})
-
-    base_url = urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
-    logger.debug(f"{base_url=}")
-    logger.debug(f"{merged_params=}")
-    resp = session.get(base_url, params=merged_params)
-    resp.raise_for_status()
-    return resp.json()
+from .url import build_url_and_params
 
 
 class Node:
@@ -41,46 +19,43 @@ class Node:
         self.uri = uri
 
     def __repr__(self) -> str:
-        try:
-            node = self.raw_json["Response"]["Node"]
-            if node.get("IsRoot"):
-                return "<RootNode>"
-            return f"<{node.get('Name', '?')} {node.get('Uri', self.uri)}>"
-        except (requests.RequestException, OSError, KeyError, TypeError, ValueError):
-            return f"<Node uri={self.uri!r}>"
+        return f"<Node uri={self.uri!r}>"
 
     @functools.cached_property
-    def raw_json(self) -> dict[str, Any]:
-        return _request_json(self.session, self.uri)
+    def payload(self) -> dict[str, Any]:
+        url, params = build_url_and_params(self.uri)
+        resp = self.session.get(url, params=params)
+        resp.raise_for_status()
+        payload = resp.json()
+        return payload
 
     @property
-    def node_data(self) -> dict[str, Any]:
-        return self.raw_json["Response"]["Node"]
+    def name(self) -> str:
+        if self.payload["Response"]["Node"]["IsRoot"]:
+            return "<Root>"
+        return self.payload["Response"]["Node"]["Name"]
 
     @property
     def has_children(self) -> bool:
-        return bool(self.node_data.get("HasChildren"))
+        return bool(self.payload["Response"]["Node"].get("HasChildren"))
 
     def iter_children(self) -> Iterator["Node"]:
         if not self.has_children:
             return
 
-        child_node = self.node_data.get("Uris", {}).get("ChildNodes")
-        if not child_node:
-            return
-
-        uri: str | None = child_node.get("Uri")
-        seen: set[str] = set()
-
+        # todo: replace the series of .get() with a single call
+        uri: str | None = (
+            self.payload["Response"]["Node"]
+            .get("Uris", {})
+            .get("ChildNodes", {})
+            .get("Uri")
+        )
         while uri is not None:
-            if uri in seen:
-                logger.warning(f"Stopping pagination loop on repeated URI: {uri}")
-                break
-            seen.add(uri)
-
             logger.debug(f"{uri=}")
-            payload = _request_json(self.session, uri)
-            data = payload.get("Response", {})
+            url, params = build_url_and_params(uri)
+            resp = self.session.get(url, params=params)
+            resp.raise_for_status()
+            data = resp.json().get("Response", {})
 
             pages = data.get("Pages", {})
             logger.debug(
@@ -120,10 +95,11 @@ class Smug:
 
     @functools.cached_property
     def root(self) -> Node:
-        auth_user_data = _request_json(self.session, "/api/v2!authuser")
+        url, params = build_url_and_params("/api/v2!authuser")
+        resp = self.session.get(url, params=params)
+        resp.raise_for_status()
+
+        auth_user_data = resp.json()
         root_uri = auth_user_data["Response"]["User"]["Uris"]["Node"]["Uri"]
         logger.debug(f"{root_uri=}")
-        return Node(
-            session=self.session,
-            uri=root_uri,
-        )
+        return Node(session=self.session, uri=root_uri)

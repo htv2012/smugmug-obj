@@ -5,12 +5,13 @@ all: test
 
 sample:
 	uv run ipython -i sample.py
-	
+
 ### Perform static analysis
 lint:
 	uv run ruff check --select I --fix .
 	uv run ruff format .
 	uv run ruff check --fix .
+	uv run ty check .
 
 ### Run the project
 run: lint

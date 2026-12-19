@@ -3,7 +3,7 @@ from urllib.parse import parse_qsl, urlsplit, urlunsplit
 SMUGMUG_ORIGIN = "https://api.smugmug.com"
 
 
-def u(uri: str) -> str:
+def build_url(uri: str) -> str:
     if uri.startswith(("http://", "https://")):
         return uri
     if not uri.startswith("/"):
@@ -12,7 +12,7 @@ def u(uri: str) -> str:
 
 
 def build_url_and_params(uri: str) -> tuple[str, dict]:
-    url = u(uri)
+    url = build_url(uri)
     split_result = urlsplit(url)
     params = parse_qsl(split_result.query)
     url = urlunsplit(
