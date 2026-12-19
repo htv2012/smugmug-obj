@@ -11,7 +11,13 @@ from smugmug_obj.url import SMUGMUG_ORIGIN, build_url_and_params
             f"{SMUGMUG_ORIGIN}/api/v2/node/abcde!children",
             {"start": "11", "count": "10"},
             id="full",
-        )
+        ),
+        pytest.param(
+            "/api/v2/node/abcde!children",
+            f"{SMUGMUG_ORIGIN}/api/v2/node/abcde!children",
+            {},
+            id="no param",
+        ),
     ],
 )
 def test_build_url_and_params(uri, expected_url, expected_params):
