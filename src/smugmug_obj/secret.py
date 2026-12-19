@@ -17,7 +17,9 @@ def get_secret_from_env():
     """
     key = os.getenv(KEY_VAR)
     secret = os.getenv(SECRET_VAR)
-    if key is None or secret is None:
-        raise RuntimeError(f"Please set the environment {KEY_VAR} and {SECRET_VAR}")
+    if not key or not secret:
+        raise RuntimeError(
+            f"Please set the environment variables {KEY_VAR} and {SECRET_VAR}"
+        )
 
     return key, secret

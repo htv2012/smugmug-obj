@@ -1,7 +1,7 @@
 .PHONY: all clean install lab lint py run test sample
 
 ### Default target(s)
-all: test sample
+all: test
 
 sample:
 	uv run ipython -i sample.py

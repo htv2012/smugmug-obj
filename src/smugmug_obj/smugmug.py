@@ -1,4 +1,3 @@
-# src/smugmug_obj/smugmug.py
 import functools
 from collections.abc import Iterator
 from typing import Any
@@ -9,16 +8,7 @@ import requests
 from loguru import logger
 
 from .auth import get_session
-
-SMUGMUG_ORIGIN = "https://api.smugmug.com"
-
-
-def u(uri: str) -> str:
-    if uri.startswith(("http://", "https://")):
-        return uri
-    if not uri.startswith("/"):
-        uri = f"/{uri}"
-    return f"{SMUGMUG_ORIGIN}{uri}"
+from .url import u
 
 
 def _request_json(
@@ -34,6 +24,8 @@ def _request_json(
         merged_params.update({k: v for k, v in params.items() if v is not None})
 
     base_url = urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+    logger.debug(f"{base_url=}")
+    logger.debug(f"{merged_params=}")
     resp = session.get(base_url, params=merged_params)
     resp.raise_for_status()
     return resp.json()
