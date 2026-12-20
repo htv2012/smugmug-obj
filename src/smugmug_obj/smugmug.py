@@ -36,6 +36,10 @@ class Node:
         return self.payload["Response"]["Node"]["Name"]
 
     @property
+    def node_type(self) -> str:
+        return self.payload["Response"]["Node"]["Type"]
+
+    @property
     def has_children(self) -> bool:
         return bool(self.payload["Response"]["Node"].get("HasChildren"))
 
@@ -96,6 +100,7 @@ class Smug:
     @functools.cached_property
     def root(self) -> Node:
         url, params = build_url_and_params("/api/v2!authuser")
+        # todo: limit the payload received
         resp = self.session.get(url, params=params)
         resp.raise_for_status()
 

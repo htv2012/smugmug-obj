@@ -4,7 +4,7 @@ from smugmug_obj.smugmug import Smug
 
 def print_node(node, level: int = 0):
     print(level * "    ", end="")
-    print(node.name, node)
+    print(f"{node.node_type}: {node.name}")
     if node.has_children:
         for child in node.iter_children():
             print_node(child, level=level + 1)
