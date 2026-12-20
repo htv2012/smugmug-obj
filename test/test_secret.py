@@ -1,6 +1,6 @@
 import pytest
 
-from smugmug_obj.secret import KEY_VAR, SECRET_VAR, get_secret_from_env
+from smugmug_obj.auth import KEY_VAR, SECRET_VAR, get_secret_from_env
 
 
 @pytest.mark.parametrize(

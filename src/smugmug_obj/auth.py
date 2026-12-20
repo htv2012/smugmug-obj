@@ -1,31 +1,28 @@
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+import os
 
 import rauth
-from loguru import logger
 
-from .secret import get_secret_from_env
+from .url import add_auth_params
+
+KEY_VAR = "SMUGMUG_API_KEY"
+SECRET_VAR = "SMUGMUG_API_SECRET"
 
 
-def add_auth_params(auth_url, access=None, permissions=None):
-    if access is None and permissions is None:
-        return auth_url
-    split_result = urlsplit(auth_url)
-    query = parse_qsl(split_result.query, True)
-    if access is not None:
-        query = [(k, v) for k, v in query if k != "Access"]
-        query.append(("Access", access))
-    if permissions is not None:
-        query = [(k, v) for k, v in query if k != "Permissions"]
-        query.append(("Permissions", permissions))
-    return urlunsplit(
-        (
-            split_result.scheme,
-            split_result.netloc,
-            split_result.path,
-            urlencode(query, True),
-            split_result.fragment,
+def get_secret_from_env():
+    """
+    Get key and secret from environment variables.
+
+    :return: (key, secret)
+    :raise: RuntimeError if environment variables not found
+    """
+    key = os.getenv(KEY_VAR)
+    secret = os.getenv(SECRET_VAR)
+    if not key or not secret:
+        raise RuntimeError(
+            f"Please set the environment variables {KEY_VAR} and {SECRET_VAR}"
         )
-    )
+
+    return key, secret
 
 
 def get_session(access: str = "Public", permissions: str = "Read"):
@@ -46,7 +43,6 @@ def get_session(access: str = "Public", permissions: str = "Read"):
     request_token, request_token_secret = service.get_request_token(params=params)
 
     authorize_url = service.get_authorize_url(request_token)
-    logger.debug(f"{authorize_url=}")
 
     url = add_auth_params(authorize_url, access=access, permissions=permissions)
     print("Please navigate to the following URL and bring back the code:")
