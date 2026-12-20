@@ -76,14 +76,20 @@ class Smug:
     def __init__(
         self,
         session: rauth.OAuth1Session | None = None,
+        access: str = "Public",
+        permissions: str = "Read",
     ) -> None:
         self._injected_session = session
+        assert access in {"Public", "Full"}
+        assert permissions in {"Read", "Add", "Modify"}
+        self.access = access
+        self.permissions = permissions
 
     @functools.cached_property
     def session(self) -> rauth.OAuth1Session:
         if self._injected_session is not None:
             return self._injected_session
-        return get_session(access="Full")
+        return get_session(access=self.access, permissions=self.permissions)
 
     @functools.cached_property
     def root(self) -> Node:

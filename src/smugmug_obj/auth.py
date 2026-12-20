@@ -25,7 +25,18 @@ def get_secret_from_env():
     return key, secret
 
 
-def get_session(access: str = "Public", permissions: str = "Read"):
+def get_session(
+    access: str = "Public", permissions: str = "Read"
+) -> rauth.OAuth1Session:
+    """
+    Get the session for making the API calls.
+
+    This function will displays a URL so the user can authenticate. After that, the user will be asked to
+    enter the verifier code.
+
+    :param access: Either "Public" (default) or "Full"
+    :param permissions: "Read" (default), "Add", or "Modify"
+    """
     smugmug_api_key, smugmug_api_secret = get_secret_from_env()
 
     service = rauth.OAuth1Service(
