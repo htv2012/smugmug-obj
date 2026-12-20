@@ -9,8 +9,8 @@ from .secret import get_secret_from_env
 def add_auth_params(auth_url, access=None, permissions=None):
     if access is None and permissions is None:
         return auth_url
-    parts = urlsplit(auth_url)
-    query = parse_qsl(parts.query, True)
+    split_result = urlsplit(auth_url)
+    query = parse_qsl(split_result.query, True)
     if access is not None:
         query = [(k, v) for k, v in query if k != "Access"]
         query.append(("Access", access))
@@ -18,7 +18,13 @@ def add_auth_params(auth_url, access=None, permissions=None):
         query = [(k, v) for k, v in query if k != "Permissions"]
         query.append(("Permissions", permissions))
     return urlunsplit(
-        (parts.scheme, parts.netloc, parts.path, urlencode(query, True), parts.fragment)
+        (
+            split_result.scheme,
+            split_result.netloc,
+            split_result.path,
+            urlencode(query, True),
+            split_result.fragment,
+        )
     )
 
 
@@ -47,15 +53,11 @@ def get_session(access: str = "Public", permissions: str = "Read"):
     print(url)
     verifier = input("Enter the code here: ").strip()
 
-    access_token, access_token_secret = service.get_access_token(
-        request_token, request_token_secret, params={"oauth_verifier": verifier}
-    )
-
-    session = rauth.OAuth1Session(
-        consumer_key=service.consumer_key,
-        consumer_secret=service.consumer_secret,
-        access_token=access_token,
-        access_token_secret=access_token_secret,
+    session = service.get_auth_session(
+        request_token=request_token,
+        request_token_secret=request_token_secret,
+        method="POST",
+        data={"oauth_verifier": verifier},
     )
     session.headers["Accept"] = "application/json"
 
