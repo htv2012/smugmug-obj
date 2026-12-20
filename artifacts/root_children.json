@@ -1,0 +1,1149 @@
+{
+    "Code": 200,
+    "Message": "Ok",
+    "Options": {
+        "Methods": [
+            "GET"
+        ],
+        "ParameterDescription": {
+            "Select": "Select one option. Options should pass only the \"Value\"."
+        },
+        "Parameters": {
+            "GET": [
+                {
+                    "Default": "All",
+                    "MAX_COUNT": 1,
+                    "MIN_COUNT": 1,
+                    "Name": "Type",
+                    "OPTIONS": [
+                        "All",
+                        "Folder Album Page",
+                        "Folder",
+                        "Album",
+                        "Page",
+                        "System Album"
+                    ],
+                    "ReadOnly": false,
+                    "Required": false,
+                    "Type": "Select"
+                },
+                {
+                    "Default": "Organizer",
+                    "MAX_COUNT": 1,
+                    "MIN_COUNT": 1,
+                    "Name": "SortMethod",
+                    "OPTIONS": [
+                        "DateAdded",
+                        "DateModified",
+                        "Name",
+                        "Organizer"
+                    ],
+                    "ReadOnly": false,
+                    "Required": false,
+                    "Type": "Select"
+                },
+                {
+                    "Default": "Ascending",
+                    "MAX_COUNT": 1,
+                    "MIN_COUNT": 1,
+                    "Name": "SortDirection",
+                    "OPTIONS": [
+                        "Ascending",
+                        "Descending"
+                    ],
+                    "ReadOnly": false,
+                    "Required": false,
+                    "Type": "Select"
+                }
+            ]
+        }
+    },
+    "Response": {
+        "EndpointType": "ChildNodes",
+        "Locator": "Node",
+        "LocatorType": "Objects",
+        "Node": [
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2016-02-16T17:49:45+00:00",
+                "DateModified": "2026-12-07T18:41:58+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "1997"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "1997",
+                "NodeID": "VBNg77",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/VBNg77",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/VBNg77!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/VBNg77!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/VBNg77",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/VBNg77",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/VBNg77!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/VBNg77!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/VBNg77!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/VBNg77!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/VBNg77!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "1997",
+                "UrlPath": "/1997",
+                "WebUri": "https://haivu.smugmug.com/1997",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:21+00:00",
+                "DateModified": "2026-12-07T18:42:02+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "1999"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "1999",
+                "NodeID": "W4H2r",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/W4H2r",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/W4H2r!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/W4H2r!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/W4H2r",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/W4H2r",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/W4H2r!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/W4H2r!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/W4H2r!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/W4H2r!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/W4H2r!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "1999",
+                "UrlPath": "/1999",
+                "WebUri": "https://haivu.smugmug.com/1999",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:20+00:00",
+                "DateModified": "2026-12-07T18:42:06+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2000"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2000",
+                "NodeID": "MnkKS",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/MnkKS",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/MnkKS!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/MnkKS!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/MnkKS",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/MnkKS",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/MnkKS!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/MnkKS!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/MnkKS!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/MnkKS!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/MnkKS!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2000",
+                "UrlPath": "/2000",
+                "WebUri": "https://haivu.smugmug.com/2000",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:20+00:00",
+                "DateModified": "2026-12-07T18:41:54+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2001"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2001",
+                "NodeID": "kZfGd",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/kZfGd",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/kZfGd!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/kZfGd!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/kZfGd",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/kZfGd",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/kZfGd!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/kZfGd!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/kZfGd!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/kZfGd!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/kZfGd!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2001",
+                "UrlPath": "/2001",
+                "WebUri": "https://haivu.smugmug.com/2001",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:10+00:00",
+                "DateModified": "2026-12-07T18:42:15+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2002"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2002",
+                "NodeID": "4JM6z",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/4JM6z",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/4JM6z!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/4JM6z!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/4JM6z",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/4JM6z",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/4JM6z!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/4JM6z!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/4JM6z!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/4JM6z!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/4JM6z!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2002",
+                "UrlPath": "/2002",
+                "WebUri": "https://haivu.smugmug.com/2002",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:14+00:00",
+                "DateModified": "2026-12-07T18:42:26+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2003"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2003",
+                "NodeID": "SQZhV",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/SQZhV",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/SQZhV!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/SQZhV!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/SQZhV",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/SQZhV",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/SQZhV!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/SQZhV!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/SQZhV!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/SQZhV!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/SQZhV!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2003",
+                "UrlPath": "/2003",
+                "WebUri": "https://haivu.smugmug.com/2003",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:12+00:00",
+                "DateModified": "2026-12-07T18:42:34+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2004"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2004",
+                "NodeID": "nnK3c",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/nnK3c",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/nnK3c!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/nnK3c!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/nnK3c",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/nnK3c",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/nnK3c!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/nnK3c!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/nnK3c!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/nnK3c!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/nnK3c!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2004",
+                "UrlPath": "/2004",
+                "WebUri": "https://haivu.smugmug.com/2004",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:17+00:00",
+                "DateModified": "2026-12-07T18:43:11+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2005"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2005",
+                "NodeID": "DCk4r",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/DCk4r",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/DCk4r!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/DCk4r!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/DCk4r",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/DCk4r",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/DCk4r!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/DCk4r!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/DCk4r!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/DCk4r!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/DCk4r!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2005",
+                "UrlPath": "/2005",
+                "WebUri": "https://haivu.smugmug.com/2005",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:21+00:00",
+                "DateModified": "2026-12-07T18:43:20+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2006"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2006",
+                "NodeID": "8q5Gp",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/8q5Gp",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/8q5Gp!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/8q5Gp!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/8q5Gp",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/8q5Gp",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/8q5Gp!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/8q5Gp!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/8q5Gp!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/8q5Gp!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/8q5Gp!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2006",
+                "UrlPath": "/2006",
+                "WebUri": "https://haivu.smugmug.com/2006",
+                "WorldSearchable": "Inherit from User"
+            },
+            {
+                "BelongsToThirdPartyAccountGroup": false,
+                "DateAdded": "2013-09-17T23:59:15+00:00",
+                "DateModified": "2026-12-07T18:43:27+00:00",
+                "Description": "",
+                "EffectivePrivacy": "Public",
+                "EffectiveSecurityType": "None",
+                "FormattedValues": {
+                    "Description": {
+                        "html": "",
+                        "text": ""
+                    },
+                    "Name": {
+                        "html": "2007"
+                    }
+                },
+                "HasChildren": true,
+                "HideOwner": false,
+                "IsRoot": false,
+                "Keywords": [],
+                "Name": "2007",
+                "NodeID": "f2D7L",
+                "Password": "",
+                "PasswordHint": "",
+                "Privacy": "Public",
+                "ResponseLevel": "Full",
+                "SecurityType": "None",
+                "ShowCoverImage": false,
+                "SmugSearchable": "Inherit from User",
+                "SortDirection": "Ascending",
+                "SortMethod": "Name",
+                "Type": "Folder",
+                "Uri": "/api/v2/node/f2D7L",
+                "UriDescription": "Node with the given id.",
+                "Uris": {
+                    "ChildNodes": {
+                        "EndpointType": "ChildNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/f2D7L!children",
+                        "UriDescription": "Child nodes of the given node."
+                    },
+                    "CreateSelection": {
+                        "EndpointType": "CreateSelection",
+                        "Uri": "/api/v2/node/f2D7L!createselection",
+                        "UriDescription": "Initializes a selection for this node"
+                    },
+                    "FolderByID": {
+                        "EndpointType": "FolderByID",
+                        "Locator": "Folder",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/folder/id/f2D7L",
+                        "UriDescription": "Get folder by its ID"
+                    },
+                    "HighlightImage": {
+                        "EndpointType": "HighlightImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/highlight/node/f2D7L",
+                        "UriDescription": "Highlight image for a folder, album, or page"
+                    },
+                    "MoveNodes": {
+                        "EndpointType": "MoveNodes",
+                        "Uri": "/api/v2/node/f2D7L!movenodes",
+                        "UriDescription": "Moves one or more nodes into a folder node."
+                    },
+                    "NodeComments": {
+                        "EndpointType": "NodeComments",
+                        "Locator": "Comment",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/f2D7L!comments",
+                        "UriDescription": "Comments on a Node"
+                    },
+                    "NodeCoverImage": {
+                        "EndpointType": "NodeCoverImage",
+                        "Locator": "Image",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/f2D7L!cover",
+                        "UriDescription": "Cover image for a folder, album, or page"
+                    },
+                    "ParentNode": {
+                        "EndpointType": "ParentNode",
+                        "Locator": "Node",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/node/f2D7L!parent",
+                        "UriDescription": "Parent node of the given node."
+                    },
+                    "ParentNodes": {
+                        "EndpointType": "ParentNodes",
+                        "Locator": "Node",
+                        "LocatorType": "Objects",
+                        "Uri": "/api/v2/node/f2D7L!parents",
+                        "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                    },
+                    "User": {
+                        "EndpointType": "User",
+                        "Locator": "User",
+                        "LocatorType": "Object",
+                        "Uri": "/api/v2/user/haivu",
+                        "UriDescription": "User By Nickname"
+                    }
+                },
+                "UrlName": "2007",
+                "UrlPath": "/2007",
+                "WebUri": "https://haivu.smugmug.com/2007",
+                "WorldSearchable": "Inherit from User"
+            }
+        ],
+        "Pages": {
+            "Count": 10,
+            "FirstPage": "/api/v2/node/k5kBC!children?start=1&count=10",
+            "LastPage": "/api/v2/node/k5kBC!children?start=41&count=10",
+            "NextPage": "/api/v2/node/k5kBC!children?start=11&count=10",
+            "RequestedCount": 10,
+            "Start": 1,
+            "Total": 42
+        },
+        "Uri": "/api/v2/node/k5kBC!children",
+        "UriDescription": "Child nodes of the given node."
+    }
+}

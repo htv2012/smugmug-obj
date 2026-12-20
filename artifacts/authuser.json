@@ -1,0 +1,254 @@
+{
+    "Code": 200,
+    "Message": "Ok",
+    "Response": {
+        "EndpointType": "AuthUser",
+        "Locator": "User",
+        "LocatorType": "Object",
+        "Uri": "/api/v2!authuser",
+        "UriDescription": "Currently authenticated user",
+        "User": {
+            "AccountStatus": "Active",
+            "Domain": "",
+            "DomainOnly": "",
+            "FirstName": "Hai",
+            "FriendsView": false,
+            "ImageCount": 30884,
+            "IsGettingStarted": false,
+            "IsTrial": false,
+            "LastName": "Vu",
+            "MfaEnabled": false,
+            "Name": "Hai Vu",
+            "NickName": "haivu",
+            "Plan": "Basic (annually)",
+            "QuickShare": true,
+            "RefTag": "a4zstUvSUQc6s",
+            "ResponseLevel": "Full",
+            "SiteID": "X85VW92VcK",
+            "SortBy": "LastUpdated",
+            "TimeZone": "America/Los_Angeles",
+            "Uri": "/api/v2/user/haivu",
+            "UriDescription": "User By Nickname",
+            "Uris": {
+                "BioImage": {
+                    "EndpointType": "BioImage",
+                    "Locator": "BioImage",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!bioimage",
+                    "UriDescription": "User BioImage"
+                },
+                "CoverImage": {
+                    "EndpointType": "CoverImage",
+                    "Locator": "CoverImage",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!coverimage",
+                    "UriDescription": "User CoverImage"
+                },
+                "DuplicateImageSearch": {
+                    "EndpointType": "DuplicateImageSearch",
+                    "Locator": "Image",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!duplicateimagesearch",
+                    "UriDescription": "Searches for duplicate images for a user."
+                },
+                "Features": {
+                    "EndpointType": "Features",
+                    "Locator": "Features",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!features",
+                    "UriDescription": "User's account features information"
+                },
+                "Folder": {
+                    "EndpointType": "Folder",
+                    "Locator": "Folder",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/folder/user/haivu",
+                    "UriDescription": "A folder or legacy (sub)category by UrlPath"
+                },
+                "Node": {
+                    "EndpointType": "Node",
+                    "Locator": "Node",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/node/k5kBC",
+                    "UriDescription": "Node with the given id."
+                },
+                "Plan": {
+                    "EndpointType": "Plan",
+                    "Locator": "Plan",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/plan/VRmwW",
+                    "UriDescription": "Plan by Key"
+                },
+                "SiteSettings": {
+                    "EndpointType": "SiteSettings",
+                    "Locator": "SiteSettings",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!sitesettings",
+                    "UriDescription": "User site settings"
+                },
+                "SortUserFeaturedAlbums": {
+                    "EndpointType": "SortUserFeaturedAlbums",
+                    "Uri": "/api/v2/user/haivu!sortfeaturedalbums",
+                    "UriDescription": "Change the ordering of the user's featured albums"
+                },
+                "UrlPathLookup": {
+                    "EndpointType": "UrlPathLookup",
+                    "Locator": "Folder,Album,Page",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!urlpathlookup",
+                    "UriDescription": "Lookup user's folder, album, or page by path"
+                },
+                "UserAlbumTemplates": {
+                    "EndpointType": "UserAlbumTemplates",
+                    "Locator": "AlbumTemplate",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!albumtemplates",
+                    "UriDescription": "User's album templates"
+                },
+                "UserAlbums": {
+                    "EndpointType": "UserAlbums",
+                    "Locator": "Album",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!albums",
+                    "UriDescription": "All of user's albums"
+                },
+                "UserAssetsAlbum": {
+                    "EndpointType": "UserAssetsAlbum",
+                    "Locator": "Album",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!assetsalbum",
+                    "UriDescription": "User Site Assets Albums"
+                },
+                "UserContacts": {
+                    "EndpointType": "UserContacts",
+                    "Locator": "Contact",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!contacts",
+                    "UriDescription": "User's contacts"
+                },
+                "UserDeletedAlbums": {
+                    "EndpointType": "UserDeletedAlbums",
+                    "Locator": "DeletedAlbum",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!deletedalbums",
+                    "UriDescription": "User's deleted albums"
+                },
+                "UserDeletedFolders": {
+                    "EndpointType": "UserDeletedFolders",
+                    "Locator": "DeletedFolder",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!deletedfolders",
+                    "UriDescription": "User's deleted folders"
+                },
+                "UserDeletedPages": {
+                    "EndpointType": "UserDeletedPages",
+                    "Locator": "DeletedPage",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!deletedpages",
+                    "UriDescription": "User's deleted pages"
+                },
+                "UserFeaturedAlbums": {
+                    "EndpointType": "UserFeaturedAlbums",
+                    "Locator": "Album",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!featuredalbums",
+                    "UriDescription": "User's featured albums"
+                },
+                "UserGeoMedia": {
+                    "EndpointType": "UserGeoMedia",
+                    "Locator": "Image",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!geomedia",
+                    "UriDescription": "Geotagged images for user"
+                },
+                "UserGrants": {
+                    "EndpointType": "UserGrants",
+                    "Locator": "Grant",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!grants",
+                    "UriDescription": "User's grants"
+                },
+                "UserGuideStates": {
+                    "EndpointType": "UserGuideStates",
+                    "Locator": "UserGuideState",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!guides",
+                    "UriDescription": "User's progress through walkthrough guides"
+                },
+                "UserHideGuides": {
+                    "EndpointType": "UserHideGuides",
+                    "Locator": "UserHideGuides",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!hideguides",
+                    "UriDescription": "Hide guides from the user for a period of time"
+                },
+                "UserImageSearch": {
+                    "EndpointType": "UserImageSearch",
+                    "Locator": "Image",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!imagesearch",
+                    "UriDescription": "Search for user images"
+                },
+                "UserPopularMedia": {
+                    "EndpointType": "UserPopularMedia",
+                    "Locator": "Image",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!popularmedia",
+                    "UriDescription": "User's popular images"
+                },
+                "UserPrintmarks": {
+                    "EndpointType": "UserPrintmarks",
+                    "Locator": "Printmark",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!printmarks",
+                    "UriDescription": "User's printmarks"
+                },
+                "UserProfile": {
+                    "EndpointType": "UserProfile",
+                    "Locator": "UserProfile",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!profile",
+                    "UriDescription": "User's profile information"
+                },
+                "UserRecentImages": {
+                    "EndpointType": "UserRecentImages",
+                    "Locator": "Image",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!recentimages",
+                    "UriDescription": "User's recent images"
+                },
+                "UserTasks": {
+                    "EndpointType": "UserTasks",
+                    "Locator": "Task",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!tasks",
+                    "UriDescription": "Background tasks associated with a user"
+                },
+                "UserTopKeywords": {
+                    "EndpointType": "UserTopKeywords",
+                    "Locator": "UserTopKeywords",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu!topkeywords",
+                    "UriDescription": "User's top keywords"
+                },
+                "UserUploadLimits": {
+                    "EndpointType": "UserUploadLimits",
+                    "Locator": "UserUploadLimits",
+                    "LocatorType": "List",
+                    "Uri": "/api/v2/user/haivu!uploadlimits",
+                    "UriDescription": "User's upload limits"
+                },
+                "UserWatermarks": {
+                    "EndpointType": "UserWatermarks",
+                    "Locator": "Watermark",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/user/haivu!watermarks",
+                    "UriDescription": "User's watermarks"
+                }
+            },
+            "ViewPassHint": "",
+            "ViewPassword": "",
+            "WebUri": "https://haivu.smugmug.com"
+        }
+    }
+}

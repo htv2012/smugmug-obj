@@ -1,0 +1,28 @@
+[project]
+name = "smugmug-obj"
+version = "0.1.0"
+description = "A Smugmug Object"
+readme = "README.md"
+authors = [
+    { name = "Hai Vu", email = "haivu2004@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "loguru>=0.8.0",
+    "rauth>=0.7.3",
+]
+
+[project.scripts]
+smugmug-obj = "smugmug_obj:main"
+
+[build-system]
+requires = ["uv_build>=0.9.21,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipython>=9.19.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]

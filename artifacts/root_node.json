@@ -1,0 +1,111 @@
+{
+    "Code": 200,
+    "Message": "Ok",
+    "Response": {
+        "EndpointType": "Node",
+        "Locator": "Node",
+        "LocatorType": "Object",
+        "Node": {
+            "BelongsToThirdPartyAccountGroup": false,
+            "DateAdded": "2013-09-17T23:59:08+00:00",
+            "DateModified": "2026-12-07T18:42:51+00:00",
+            "Description": "",
+            "EffectivePrivacy": "Public",
+            "EffectiveSecurityType": "None",
+            "FormattedValues": {
+                "Description": {
+                    "html": "",
+                    "text": ""
+                },
+                "Name": {
+                    "html": ""
+                }
+            },
+            "HasChildren": true,
+            "HideOwner": false,
+            "IsRoot": true,
+            "Keywords": [],
+            "Name": "",
+            "NodeID": "k5kBC",
+            "Password": "",
+            "PasswordHint": "",
+            "Privacy": "Public",
+            "ResponseLevel": "Full",
+            "SecurityType": "None",
+            "ShowCoverImage": false,
+            "SmugSearchable": "Yes",
+            "SortDirection": "Ascending",
+            "SortMethod": "Name",
+            "Type": "Folder",
+            "Uri": "/api/v2/node/k5kBC",
+            "UriDescription": "Node with the given id.",
+            "Uris": {
+                "ChildNodes": {
+                    "EndpointType": "ChildNodes",
+                    "Locator": "Node",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/node/k5kBC!children",
+                    "UriDescription": "Child nodes of the given node."
+                },
+                "CreateSelection": {
+                    "EndpointType": "CreateSelection",
+                    "Uri": "/api/v2/node/k5kBC!createselection",
+                    "UriDescription": "Initializes a selection for this node"
+                },
+                "FolderByID": {
+                    "EndpointType": "FolderByID",
+                    "Locator": "Folder",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/folder/id/k5kBC",
+                    "UriDescription": "Get folder by its ID"
+                },
+                "HighlightImage": {
+                    "EndpointType": "HighlightImage",
+                    "Locator": "Image",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/highlight/node/k5kBC",
+                    "UriDescription": "Highlight image for a folder, album, or page"
+                },
+                "MoveNodes": {
+                    "EndpointType": "MoveNodes",
+                    "Uri": "/api/v2/node/k5kBC!movenodes",
+                    "UriDescription": "Moves one or more nodes into a folder node."
+                },
+                "NodeComments": {
+                    "EndpointType": "NodeComments",
+                    "Locator": "Comment",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/node/k5kBC!comments",
+                    "UriDescription": "Comments on a Node"
+                },
+                "NodeCoverImage": {
+                    "EndpointType": "NodeCoverImage",
+                    "Locator": "Image",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/node/k5kBC!cover",
+                    "UriDescription": "Cover image for a folder, album, or page"
+                },
+                "ParentNodes": {
+                    "EndpointType": "ParentNodes",
+                    "Locator": "Node",
+                    "LocatorType": "Objects",
+                    "Uri": "/api/v2/node/k5kBC!parents",
+                    "UriDescription": "Hierarchy of nodes from the given node (inclusive) to the root node."
+                },
+                "User": {
+                    "EndpointType": "User",
+                    "Locator": "User",
+                    "LocatorType": "Object",
+                    "Uri": "/api/v2/user/haivu",
+                    "UriDescription": "User By Nickname"
+                }
+            },
+            "UrlName": "",
+            "UrlPath": "/",
+            "WebUri": "https://haivu.smugmug.com",
+            "WorldSearchable": "Yes"
+        },
+        "Uri": "/api/v2/node/k5kBC",
+        "UriDescription": "Node with the given id."
+    }
+}
