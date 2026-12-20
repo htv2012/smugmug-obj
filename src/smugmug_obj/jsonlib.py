@@ -6,7 +6,7 @@ from typing import Any
 SEPARATOR = "."
 
 
-def get_dot_key(
+def get_value(
     json_object: Mapping[str, Any] | Sequence[Any],
     path: str,
     default: Any = None,

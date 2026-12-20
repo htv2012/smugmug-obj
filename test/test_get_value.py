@@ -3,7 +3,7 @@ from typing import Any, cast
 
 import pytest
 
-from smugmug_obj.jsonlib import get_dot_key
+from smugmug_obj.jsonlib import get_value
 
 
 @pytest.fixture(scope="module")
@@ -28,7 +28,7 @@ def payload():
     ],
 )
 def test_happy_path(payload, path, expected):
-    assert get_dot_key(payload, path) == expected
+    assert get_value(payload, path) == expected
 
 
 @pytest.mark.parametrize(
@@ -46,7 +46,7 @@ def test_happy_path(payload, path, expected):
 )
 def test_path_error(payload, path, exception):
     with pytest.raises(exception):
-        get_dot_key(payload, path)
+        get_value(payload, path)
 
 
 @pytest.mark.parametrize(
@@ -54,13 +54,13 @@ def test_path_error(payload, path, exception):
 )
 def test_separator_error(payload, separator):
     with pytest.raises(ValueError):
-        get_dot_key(payload, "Response.Node", separator=separator)
+        get_value(payload, "Response.Node", separator=separator)
 
 
 def test_custom_separator_for_dotted_keys() -> None:
     payload = {"example.com": {"v2.node": {"Name": "Root"}}}
 
-    assert get_dot_key(payload, "example.com/v2.node/Name", separator="/") == "Root"
+    assert get_value(payload, "example.com/v2.node/Name", separator="/") == "Root"
 
 
 @pytest.mark.parametrize(
@@ -79,7 +79,7 @@ def test_returns_default(
 ) -> None:
     sentinel = object()
     container = cast(Mapping[str, Any] | Sequence[Any], data)
-    assert get_dot_key(container, path, default=sentinel) is sentinel
+    assert get_value(container, path, default=sentinel) is sentinel
 
 
 @pytest.mark.parametrize(
@@ -92,6 +92,6 @@ def test_returns_default(
 def test_negative_index_policy(allow, expected):
     payload = ["Album", "Galleries"]
     assert (
-        get_dot_key(payload, "-1", default="not found", allow_negative_index=allow)
+        get_value(payload, "-1", default="not found", allow_negative_index=allow)
         == expected
     )
