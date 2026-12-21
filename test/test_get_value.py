@@ -1,5 +1,4 @@
-from collections.abc import Mapping, Sequence
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -19,7 +18,7 @@ def payload():
 
 
 @pytest.mark.parametrize(
-    "path, expected",
+    ["path", "expected"],
     [
         pytest.param("Response.Node.0.Name", "Albums", id="first name"),
         pytest.param("Response.Node.0.Uri", "/api/v2/node/abc", id="first uri"),
@@ -32,7 +31,7 @@ def test_happy_path(payload, path, expected):
 
 
 @pytest.mark.parametrize(
-    "path, exception",
+    ["path", "exception"],
     [
         pytest.param(".Response", KeyError, id="starts with separator"),
         pytest.param("Response.", KeyError, id="ends with separator"),
@@ -50,10 +49,16 @@ def test_path_error(payload, path, exception):
 
 
 @pytest.mark.parametrize(
-    "separator", [pytest.param("", id="empty"), pytest.param(None, id="None")]
+    ["separator", "exception"],
+    [
+        pytest.param("", ValueError, id="empty"),
+        pytest.param(None, TypeError, id="None"),
+        pytest.param(1, TypeError, id="int"),
+        pytest.param(False, TypeError, id="bool"),
+    ],
 )
-def test_separator_error(payload, separator):
-    with pytest.raises(ValueError):
+def test_separator_error(payload, separator, exception):
+    with pytest.raises(exception):
         get_value(payload, "Response.Node", separator=separator)
 
 
@@ -64,7 +69,7 @@ def test_custom_separator_for_dotted_keys() -> None:
 
 
 @pytest.mark.parametrize(
-    ("data", "path"),
+    ["data", "path"],
     [
         pytest.param({"a": 1}, "a.b.c", id="KeyError"),
         pytest.param(["a", "b"], "5", id="IndexError"),
@@ -73,25 +78,18 @@ def test_custom_separator_for_dotted_keys() -> None:
         pytest.param(123, "a", id="Not a container: int"),
     ],
 )
-def test_returns_default(
-    data: object,
-    path: str,
-) -> None:
+def test_returns_default(data: Any, path: str) -> None:
     sentinel = object()
-    container = cast(Mapping[str, Any] | Sequence[Any], data)
-    assert get_value(container, path, default=sentinel) is sentinel
+    assert get_value(data, path, default=sentinel) is sentinel
 
 
 @pytest.mark.parametrize(
-    "allow, expected",
+    ["allow", "expected"],
     [
-        pytest.param(False, "not found", id="not allowed"),
+        pytest.param(False, None, id="not allowed"),
         pytest.param(True, "Galleries", id="allowed"),
     ],
 )
 def test_negative_index_policy(allow, expected):
     payload = ["Album", "Galleries"]
-    assert (
-        get_value(payload, "-1", default="not found", allow_negative_index=allow)
-        == expected
-    )
+    assert get_value(payload, "-1", allow_negative_index=allow) == expected

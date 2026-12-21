@@ -44,6 +44,8 @@ def get_value(
             "It should not contain multiple consecutive separators."
         )
 
+    if not isinstance(separator, str):
+        raise TypeError(f"Expect string separator, but got {separator!r}")
     if not separator:
         raise ValueError(f"Expect non-empty separator, but got {separator!r}")
 
