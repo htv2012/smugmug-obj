@@ -9,8 +9,8 @@ SEPARATOR = "."
 def get_value(
     json_object: Mapping[str, Any] | Sequence[Any],
     path: str,
-    default: Any = None,
     *,
+    default: Any = None,
     separator: str = SEPARATOR,
     allow_negative_index: bool = False,
 ) -> Any:
