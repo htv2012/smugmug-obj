@@ -31,12 +31,19 @@ def get_session(
     """
     Get the session for making the API calls.
 
-    This function will displays a URL so the user can authenticate. After that, the user will be asked to
-    enter the verifier code.
+    This function will displays a URL so the user can authenticate.
+    After that, the user will be asked to enter the verifier code.
 
     :param access: Either "Public" (default) or "Full"
     :param permissions: "Read" (default), "Add", or "Modify"
     """
+    if access not in {"Public", "Full"}:
+        raise ValueError(f"Expect access to be Public or Full, but got {access!r}")
+    if permissions not in {"Read", "Modify", "Add"}:
+        raise ValueError(
+            f"Expect permissions to be Read, Add, or Modify, but got {permissions!r}"
+        )
+
     smugmug_api_key, smugmug_api_secret = get_secret_from_env()
 
     service = rauth.OAuth1Service(
