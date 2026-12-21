@@ -26,6 +26,7 @@ class Node:
         return payload
 
     def payload(self, path: str, *, default: Any = None):
+        """A wrapper for get_value."""
         return get_value(self._payload, path, default=default)
 
     @property

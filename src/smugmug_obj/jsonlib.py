@@ -24,11 +24,11 @@ def get_value(
     :param allow_negative_index: Whether list indices like "-1" are allowed.
     :return: The matched value, or ``default`` if not found.
 
-    >>> get_dot_key({"a": {"b": {"c": 5}}}, "a.b.c")
+    >>> get_value({"a": {"b": {"c": 5}}}, "a.b.c")
     5
-    >>> get_dot_key({"a.b": {"c": 5}}, "a.b/c", separator="/")
+    >>> get_value({"a.b": {"c": 5}}, "a.b/c", separator="/")
     5
-    >>> get_dot_key([{"name": "Ada"}], "0.name")
+    >>> get_value([{"name": "Ada"}], "0.name")
     'Ada'
     """
     # Validate path and separator
@@ -47,6 +47,7 @@ def get_value(
     if not separator:
         raise ValueError(f"Expect non-empty separator, but got {separator!r}")
 
+    # Get the value
     current: Any = json_object
     try:
         for part in parts:
